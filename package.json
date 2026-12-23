@@ -6,11 +6,18 @@
     "type": "git",
     "url": "git+https://github.com/Zerya-Dev/renovate.git"
   },
-  "packageManager": "pnpm@12.9.1",
+  "type": "module",
   "scripts": {
-    "validate": "renovate-config-validator --strict"
+    "validate": "renovate-config-validator --strict",
+    "check": "vp check",
+    "prepare": "vp config"
   },
   "devDependencies": {
-    "renovate": "44.137.0"
-  }
+    "@types/node": "catalog:toolchain",
+    "renovate": "catalog:renovate",
+    "typescript": "catalog:toolchain",
+    "vite": "catalog:toolchain",
+    "vite-plus": "catalog:toolchain"
+  },
+  "packageManager": "pnpm@12.9.1"
 }
