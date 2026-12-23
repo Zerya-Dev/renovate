@@ -1,3 +1,19 @@
+catalogs:
+  # Check, lint, type-check and test the presets and the test harness.
+  toolchain:
+    '@types/node': ^26.6.12
+    typescript: 7.1.2
+    # vite-plus pins its core exactly; the core is numbered after the bundled Vite.
+    vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+    vite-plus: 1.11.1
+  # The validator, and the internals the test harness drives.
+  renovate:
+    renovate: 45.43.2
+overrides:
+  vite@*: 'catalog:toolchain'
+peerDependencyRules:
+  allowAny:
+    - vite
 allowBuilds:
   re2: true
   core-js-pure: false
