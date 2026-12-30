@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "matchManagers": ["cargo"],
+      "matchDepTypes": ["dev-dependencies", "build-dependencies"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "tooling"
+    },
+    {
+      "matchManagers": ["rust-toolchain"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "tooling"
+    },
+    {
+      "description": "Docker versioning cannot compare tags like `latest-rust-1.98`.",
+      "matchPackageNames": ["lukemathwalker/cargo-chef"],
+      "versioning": "regex:^latest-rust-(?<major>\\d+)\\.(?<minor>\\d+)$"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "matchDepTypes": ["peerDependencies", "engines"],
+      "enabled": false
+    },
+    {
+      "description": "A PR only when a release falls outside the published range. Lock file maintenance covers the rest.",
+      "matchDepTypes": [
+        "dependencies",
+        "optionalDependencies",
+        "pnpm.catalog.runtime",
+        "project.dependencies",
+        "workspace.dependencies"
+      ],
+      "rangeStrategy": "replace",
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Bundled into `dist`, so every update ships.",
+      "matchDepTypes": ["pnpm.catalog.inlined"],
+      "semanticCommitType": "fix"
+    }
+  ]
+}

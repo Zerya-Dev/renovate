@@ -1,0 +1,4 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>Zerya-Dev/renovate:zerya", "github>Zerya-Dev/renovate:js"]
+}
