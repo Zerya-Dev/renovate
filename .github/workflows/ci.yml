@@ -40,3 +40,6 @@ jobs:
 
       - name: Validate presets
         run: vpr validate
+
+      - name: Test
+        run: vp test

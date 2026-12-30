@@ -8,7 +8,7 @@
   },
   "type": "module",
   "scripts": {
-    "validate": "renovate-config-validator --strict",
+    "validate": "renovate-config-validator --strict --no-global $(git ls-files '*.json' ':!package.json' ':!tsconfig.json')",
     "check": "vp check",
     "prepare": "vp config"
   },

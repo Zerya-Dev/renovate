@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>Zerya-Dev/renovate"],
+  "schedule": ["on saturday"],
+  "lockFileMaintenance": { "schedule": ["on saturday"] },
+  "labels": ["dependencies"]
+}

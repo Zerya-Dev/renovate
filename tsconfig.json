@@ -1,17 +1,15 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "lib": ["es2024"],
+    "lib": ["esnext"],
     "module": "nodenext",
-    "resolveJsonModule": true,
     "types": ["node"],
-    "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
-    "noUnusedLocals": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "skipLibCheck": true
-  }
+  },
+  "include": ["*.ts", "tests/**/*.ts"]
 }

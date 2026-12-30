@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "matchFileNames": [
+        "**/Packages.Toolchain.props",
+        "**/Packages.Test.props",
+        "**/dotnet-tools.json",
+        "**/global.json"
+      ],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "tooling"
+    },
+    {
+      "matchFileNames": ["**/Packages.Codegen.props"],
+      "groupName": "codegen",
+      "addLabels": ["codegen"]
+    },
+    {
+      "description": "Restore fails with NU1109 when their versions are mixed, so they go together whichever file declares them.",
+      "matchPackageNames": [
+        "Microsoft.AspNetCore.*",
+        "Microsoft.EntityFrameworkCore{,.*}",
+        "Microsoft.Extensions.*",
+        "dotnet-ef"
+      ],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dependencies"
+    }
+  ]
+}

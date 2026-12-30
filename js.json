@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "packageRules": [
+    {
+      "matchDepTypes": [
+        "pnpm.catalog.assets",
+        "pnpm.catalog.test",
+        "pnpm.catalog.toolchain",
+        "devDependencies",
+        "packageManager"
+      ],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "tooling"
+    },
+    {
+      "matchManagers": ["nodenv"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "tooling"
+    },
+    {
+      "description": "Majors too: `vite-plus` pins exact versions of its core and Vitest.",
+      "matchPackageNames": [
+        "vite-plus",
+        "@voidzero-dev/vite-plus-core",
+        "ghcr.io/voidzero-dev/vite-plus",
+        "vitest",
+        "@vitest/**"
+      ],
+      "separateMajorMinor": false,
+      "groupName": "tooling"
+    },
+    {
+      "description": "Updates that change generated code committed to the repo.",
+      "matchDepTypes": ["pnpm.catalog.codegen"],
+      "groupName": "codegen",
+      "addLabels": ["codegen"]
+    }
+  ]
+}
